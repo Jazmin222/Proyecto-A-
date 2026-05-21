@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Algoritmo A* - Llantas</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Asignación Óptima de Llantas a Empresas A*</h1>
+
+    <!-- TABLA COSTOS -->
+
+    <div class="card">
+
+        <h2>Costos</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Empresa</th>
+
+                    {% for tipo in tipos %}
+                    <th>{{ tipo }}</th>
+                    {% endfor %}
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for empresa, datos in costos.items() %}
+
+                <tr>
+
+                    <td>{{ empresa }}</td>
+
+                    {% for tipo in tipos %}
+
+                    <td>
+
+                        {% if tipo in datos %}
+                            ${{ datos[tipo] }}
+                        {% else %}
+                            -
+                        {% endif %}
+
+                    </td>
+
+                    {% endfor %}
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- AGREGAR COSTO -->
+
+    <div class="card">
+
+        <h2>Agregar Costo</h2>
+
+        <form action="/agregar" method="POST">
+
+            <input type="text"
+                name="empresa"
+                placeholder="Empresa"
+                required>
+
+            <input type="text"
+                name="tipo"
+                placeholder="Tipo"
+                required>
+
+            <input type="number"
+                name="costo"
+                placeholder="Costo"
+                required>
+
+            <button type="submit">
+                Agregar
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- NUEVO TIPO -->
+
+    <div class="card">
+
+        <h2>Agregar Nuevo Tipo de Llanta</h2>
+
+        <form action="/nuevo_tipo"
+            method="POST">
+
+            <input type="text"
+                name="nuevo_tipo"
+                placeholder="Nuevo tipo"
+                required>
+
+            <button type="submit">
+                Agregar
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- RESULTADO -->
+
+    <div class="card">
+
+        <h2>Resultado Óptimo</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Tipo de llanta</th>
+                    <th>Empresa</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for tipo, empresa in resultado.solucion.items() %}
+
+                <tr>
+                    <td>{{ tipo }}</td>
+                    <td>{{ empresa }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <h3>
+            Costo Total:
+            ${{ resultado.costo_total }}
+        </h3>
+
+    </div>
+
+    <!-- EXPLORADOS -->
+
+    <div class="card">
+
+        <h2>Nodos Explorados</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Asignaciones</th>
+                    <th>g</th>
+                    <th>h</th>
+                    <th>f</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for nodo in resultado.explorados %}
+
+                <tr>
+
+                    <td>
+                        {{ nodo.asignaciones }}
+                    </td>
+
+                    <td>{{ nodo.g }}</td>
+                    <td>{{ nodo.h }}</td>
+                    <td>{{ nodo.f }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
