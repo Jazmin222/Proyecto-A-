@@ -5,7 +5,6 @@ import itertools
 app = Flask(__name__)
 
 costos = {
-
     "Empresa 1": {"T": 20,"H": 30,"V": 20,"W": 40},
     "Empresa 2": {"T": 50,"H": 50,"V": 40,"W": 50},
     "Empresa 3": {"T": 60,"H": 55,"V": 50,"W": 60},
@@ -19,9 +18,7 @@ def heuristica(
     tipos_restantes,
     empresas_restantes
 ):
-
     h = 0
-
     for tipo in tipos_restantes:
         minimo = float('inf')
         for empresa in empresas_restantes:
