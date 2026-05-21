@@ -1,7 +1,7 @@
 body {
 
     font-family: Arial, sans-serif;
-    background: #ecc0ec;
+    background: #7978df;
     margin: 0;
     padding: 20px;
 
@@ -17,7 +17,7 @@ body {
 h1 {
 
     text-align: center;
-    color: #333;
+    color: #1b1919;
 
 }
 
@@ -50,7 +50,7 @@ table td {
 
 table th {
 
-    background: #3498db;
+    background: #9d69e0;
     color: white;
 
 }
@@ -68,7 +68,7 @@ button {
 
     padding: 10px 20px;
     border: none;
-    background: #2ecc71;
+    background: #cc2ecc;
     color: white;
     border-radius: 5px;
     cursor: pointer;
@@ -77,6 +77,17 @@ button {
 
 button:hover {
 
-    background: #27ae60;
+    background: #9e347e;
 
+}
+/* Quitar flechas en Chrome, Edge, Safari */
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Quitar flechas en Firefox */
+input[type=number] {
+    -moz-appearance: textfield;
 }
